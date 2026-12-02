@@ -9,11 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
@@ -33,9 +28,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -50,18 +44,6 @@ import com.thanhng224.app.presentation.screen.SettingsScreen
 import com.thanhng224.app.presentation.ui.theme.GradientEnd
 import com.thanhng224.app.presentation.ui.theme.GradientStart
 import com.thanhng224.app.presentation.viewmodel.HomeViewModel
-import com.thanhng224.app.util.ApiState
-
-sealed class Screen(val route: String, val title: String, val icon: ImageVector) {
-    open val unreadCount: Int = 0
-
-    object Home : Screen("home", "Home", Icons.Default.Home)
-    object Favorites : Screen("favorites", "Favorites", Icons.Default.Favorite) {
-        override val unreadCount: Int = 5
-    }
-    object Profile : Screen("profile", "Profile", Icons.Default.Person)
-    object Settings : Screen("settings", "Settings", Icons.Default.Settings)
-}
 
 @Composable
 fun App() {
@@ -144,18 +126,7 @@ private fun FloatingNavBar(
                             }
                         },
                         icon = {
-                            if (screen is Screen.Favorites && screen.unreadCount > 0) {
-                                BadgedBox(badge = { Badge { Text("${screen.unreadCount}") } }) {
-                                    Icon(screen.icon, contentDescription = screen.title)
-                                }
-                            } else {
-                                val scale by animateFloatAsState(if (selected) 1.15f else 1f, label = "iconScale")
-                                Icon(
-                                    screen.icon,
-                                    contentDescription = screen.title,
-                                    modifier = Modifier.graphicsLayer { scaleX = scale; scaleY = scale }
-                                )
-                            }
+                            FloatingNavIcon(screen, selected)
                         },
                         label = {
                             AnimatedVisibility(visible = selected) { Text(screen.title) }
@@ -172,5 +143,23 @@ private fun FloatingNavBar(
                 }
             }
         }
+    }
+}
+
+private const val SelectedIconScale = 1.15f
+
+@Composable
+private fun FloatingNavIcon(screen: Screen, selected: Boolean) {
+    if (screen is Screen.Favorites && screen.unreadCount > 0) {
+        BadgedBox(badge = { Badge { Text("${screen.unreadCount}") } }) {
+            Icon(screen.icon, contentDescription = screen.title)
+        }
+    } else {
+        val scale by animateFloatAsState(if (selected) SelectedIconScale else 1f, label = "iconScale")
+        Icon(
+            screen.icon,
+            contentDescription = screen.title,
+            modifier = Modifier.graphicsLayer { scaleX = scale; scaleY = scale }
+        )
     }
 }

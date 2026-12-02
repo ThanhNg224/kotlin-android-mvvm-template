@@ -20,19 +20,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+private const val FavoriteItemCount = 20
+private val favoriteItemColors = listOf(
+    Color(0xFFFADADD),
+    Color(0xFFE6E6FA),
+    Color(0xFFD8BFD8),
+    Color(0xFFFFDAB9),
+    Color(0xFFE0FFFF),
+    Color(0xFFFFF0F5),
+    Color(0xFFF5FFFA),
+    Color(0xFFFAFAD2)
+)
+
 @Composable
 fun FavoritesScreen() {
-    val colors = listOf(
-        Color(0xFFFADADD),
-        Color(0xFFE6E6FA),
-        Color(0xFFD8BFD8),
-        Color(0xFFFFDAB9),
-        Color(0xFFE0FFFF),
-        Color(0xFFFFF0F5),
-        Color(0xFFF5FFFA),
-        Color(0xFFFAFAD2)
-    )
-
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
@@ -41,13 +42,13 @@ fun FavoritesScreen() {
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        items(20) { index ->
+        items(FavoriteItemCount) { index ->
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(100.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(colors[index % colors.size])
+                    .background(favoriteItemColors[index % favoriteItemColors.size])
                     .padding(16.dp),
                 contentAlignment = Alignment.Center
             ) {
