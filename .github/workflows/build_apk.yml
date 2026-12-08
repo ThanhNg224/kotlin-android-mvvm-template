@@ -52,6 +52,11 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew assembleDebug
 
+      - name: Build and verify unsigned release APK
+        run: |
+          ./gradlew :app:assembleRelease
+          test -s app/build/outputs/apk/release/app-release-unsigned.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
