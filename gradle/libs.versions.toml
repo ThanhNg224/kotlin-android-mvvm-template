@@ -1,13 +1,13 @@
 [versions]
 agp = "9.5.3"
 kotlin = "2.4.21"
-core-ktx = "1.17.0"
+core-ktx = "1.19.1"
 junit = "4.13.2"
 androidx-test-ext-junit = "1.3.0"
 espresso-core = "3.7.0"
-lifecycle-runtime-ktx = "2.9.3"
-activity-compose = "1.10.1"
-compose-bom = "2025.10.01"
+lifecycle-runtime-ktx = "2.11.0"
+activity-compose = "1.12.2"
+compose-bom = "2026.12.00"
 kotlinx-serialization-json = "1.13.0"
 retrofit = "3.0.0"
 coroutines = "1.11.0"
@@ -15,7 +15,7 @@ hilt-lifecycle-viewmodel-compose = "1.4.0"
 dagger-hilt = "2.61"
 coil = "2.7.0"
 navigation-compose = "2.10.2"
-ksp = "2.3.14"
+ksp = "2.3.15"
 
 [libraries]
 core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "core-ktx" }
@@ -23,6 +23,7 @@ junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-test-ext-junit" }
 espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espresso-core" }
 lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle-runtime-ktx" }
+lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle-runtime-ktx" }
 activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activity-compose" }
 compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "compose-bom" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }

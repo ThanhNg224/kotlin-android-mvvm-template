@@ -1,54 +1,33 @@
-![Language](https://img.shields.io/github/languages/top/its-me-debk007/kotlin-android-mvvm-template?color=B125EA&logo=kotlin&style=social)&nbsp;&nbsp;
-[![Owner](https://img.shields.io/badge/by-thanhng224-brightgreen?logo=github&style=social)](https://github.com/ThanhNg224)&nbsp;&nbsp;
-![License](https://img.shields.io/github/license/its-me-debk007/kotlin-android-mvvm-template.svg?style=social)
-
 # Kotlin Android MVVM Template
 
-A simple+lightweight template for a Jetpack Compose app with Navigation, Retrofit, Dagger-Hilt fully setup for convenience, so you can **focus only on what's important!**
+[![Android CI](https://github.com/ThanhNg224/kotlin-android-mvvm-template/actions/workflows/build_apk.yml/badge.svg?branch=main)](https://github.com/ThanhNg224/kotlin-android-mvvm-template/actions/workflows/build_apk.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> ***"Every line of code should be written once, and only once." - Ron Jeffries***
+A single-module Android starter for Jetpack Compose, MVVM, and Hilt. The Home screen loads a sample product with Retrofit and Kotlin serialization. The other tabs are UI examples, not a full commerce app.
 
-## Features 🎨
+## Quick Start
 
-- Project fully in `Jetpack Compose`
-- Jetpack Compose Navigation
-- Retrofit *(Fully setup with a **working** sample API Call)*
-> [!NOTE]
-> for API Call using **ktor**, switch to `ktor` branch
-- MVVM Architecture
-- Kotlin DSL
-- `Gradle Version Catalog` for dependency management
-- `detekt` for code smell analysis - configured for **Jetpack Compose**
-- `Dependabot` *(with a weekly schedule)*
-- `GitHub Actions` CI/CD pipeline to **run detekt lint checks** + **perform unit tests** + **build and upload apk**
-- Coil *(for image loading)*
+Install JDK 17 and Android SDK Platform 37.1 (Android Studio SDK Manager or `sdkmanager "platforms;android-37.1"`). The app targets Android API 36 and runs on API 24 and newer.
 
+```bash
+git clone https://github.com/ThanhNg224/kotlin-android-mvvm-template.git
+cd kotlin-android-mvvm-template
+./gradlew detekt test assembleDebug
+```
 
-## Getting Started 👣
+Open the project in Android Studio and run the `app` configuration. The sample uses DummyJSON by default and needs a network connection to load the product. For a derived app, change the namespace and application ID, define `BASE_URL` in `local.properties`, and replace the endpoint and response model.
 
-- Use JDK 17 and install Android SDK Platform 37.1 from Android Studio or with `sdkmanager "platforms;android-37.1"`. API 37.1 is used to compile; the app still targets API 36 and supports API 24 and newer.
+## How the code is organized
 
-- Click on [![Use this template](https://img.shields.io/badge/-Use%20this%20template-499D95?style=for-the-badge)](https://github.com/new?template_name=kotlin-android-mvvm-template&template_owner=its-me-debk007) button to create a new repository from this template
-- Few TODOs are added, such as changing *package name*, *server base url*, *api endpoints*, etc to guide through the project *(just type TODO after pressing SHIFT key twice in Android Studio, to search for the TODOs)*
-- Enable Dependabot in repo settings *(for ref, a [30 sec video](https://www.youtube.com/watch?v=yvXKlDgiGHo))*
+- `presentation/`: Compose screens, navigation, and the ViewModel. The UI observes state only while its lifecycle is active.
+- `repository/`: A repository interface and implementation that map service results to UI state without consuming coroutine cancellation.
+- `di/`, `network/`, and `model/`: Hilt bindings, Retrofit contracts, and serializable response models.
+- [Version catalog](gradle/libs.versions.toml): Android build tools and dependencies. The Gradle wrapper pins the Gradle version.
 
+## What CI checks
 
-## Project Structure 🗺️📐🛠️
-
-The project includes a single module **`app`**, with following packages:
-
-- **`di`:** contains Dagger-Hilt Module
-- **`network`:** includes api service containing api endpoints & type of request
-- **`model`:** contains response data class from the server
-- **`repository`:** contains repository interface & its implementation
-- **`presentation`:** signifies the presentation layer
-
-## Contributing 🤝
-
-Join us in shaping the future of this project – your contributions are invaluable! Feel free to open a issue or submit a pull request for any bugs/improvements.
+[GitHub Actions](.github/workflows/build_apk.yml) runs Detekt, offline JVM tests, and debug and unsigned release APK builds on pull requests to `main` and pushes to `main`. The repository tests use a fake service to verify success, failure, and cancellation. CI does not connect to the sample backend, run physical-device tests, sign APKs, or publish releases.
 
 ## License
 
-Distributed under the MIT License. See `LICENSE` file for more information.
-
-#### 🌟 If you find value in this project, please consider starring it! Your support keeps it thriving. 🚀
+[MIT](LICENSE). Based on the [original Kotlin Android MVVM template](https://github.com/its-me-debk007/kotlin-android-mvvm-template).
