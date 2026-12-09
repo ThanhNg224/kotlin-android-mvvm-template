@@ -11,10 +11,10 @@ compose-bom = "2025.10.01"
 kotlinx-serialization-json = "1.13.0"
 retrofit = "3.0.0"
 coroutines = "1.11.0"
-hilt-lifecycle-viewmodel-compose = "1.3.0"
+hilt-lifecycle-viewmodel-compose = "1.4.0"
 dagger-hilt = "2.61"
 coil = "2.7.0"
-navigation-compose = "2.9.5"
+navigation-compose = "2.10.2"
 ksp = "2.3.14"
 
 [libraries]
