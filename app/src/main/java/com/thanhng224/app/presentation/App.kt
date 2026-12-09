@@ -20,7 +20,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -50,7 +50,7 @@ fun App() {
     val items = listOf(Screen.Home, Screen.Favorites, Screen.Profile, Screen.Settings)
     val navController = rememberNavController()
     val homeViewModel: HomeViewModel = hiltViewModel()
-    val productDetailsState by homeViewModel.productDetailsState.collectAsState()
+    val productDetailsState by homeViewModel.productDetailsState.collectAsStateWithLifecycle()
 
     Box(
         modifier = Modifier
