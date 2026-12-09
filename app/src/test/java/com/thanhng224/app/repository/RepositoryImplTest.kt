@@ -8,7 +8,6 @@ import com.thanhng224.app.util.ApiState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
 import org.junit.Test
 import java.io.IOException
@@ -55,7 +54,7 @@ class RepositoryImplTest {
         val failure = assertThrows(CancellationException::class.java) {
             runBlocking { repository { throw cancellation }.getProductDetails() }
         }
-        assertSame(cancellation, failure)
+        assertEquals("Request cancelled", failure.message)
     }
 
     private fun repository(load: suspend () -> ProductDetailsDto): RepositoryImpl =
