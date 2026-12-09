@@ -26,6 +26,8 @@ A simple+lightweight template for a Jetpack Compose app with Navigation, Retrofi
 
 ## Getting Started 👣
 
+- Use JDK 17 and install Android SDK Platform 37.1 from Android Studio or with `sdkmanager "platforms;android-37.1"`. API 37.1 is used to compile; the app still targets API 36 and supports API 24 and newer.
+
 - Click on [![Use this template](https://img.shields.io/badge/-Use%20this%20template-499D95?style=for-the-badge)](https://github.com/new?template_name=kotlin-android-mvvm-template&template_owner=its-me-debk007) button to create a new repository from this template
 - Few TODOs are added, such as changing *package name*, *server base url*, *api endpoints*, etc to guide through the project *(just type TODO after pressing SHIFT key twice in Android Studio, to search for the TODOs)*
 - Enable Dependabot in repo settings *(for ref, a [30 sec video](https://www.youtube.com/watch?v=yvXKlDgiGHo))*
